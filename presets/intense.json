@@ -1,0 +1,29 @@
+{
+  "shader": {
+    "seed": 1,
+    "speed": 2.0,
+    "colorMode": "rainbow",
+    "duotone": ["#ff00ff", "#00ffff"],
+    "glowIntensity": 1.0,
+    "maskFeatherPx": 5.0
+  },
+  "audio": {
+    "frameWindow": 1024,
+    "hopSize": 512,
+    "sampleDownmix": "mono",
+    "emaw": 0.4,
+    "emab": 0.3,
+    "normalize": true,
+    "beat": {
+      "enabled": true,
+      "threshold": 1.2,
+      "cooldownMs": 100
+    },
+    "bandSplitHz": [250, 2500]
+  },
+  "render": {
+    "framesChunk": 200,
+    "antialias": true,
+    "pixelRatio": 1.0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "audio-reactive-logo",
+  "version": "1.0.0",
+  "description": "Audio-reactive logo video generator using Three.js and GLSL shaders",
+  "main": "dist/cli.js",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "generate": "node dist/cli.js",
+    "dev": "ts-node --esm src/cli.ts"
+  },
+  "dependencies": {
+    "three": "^0.158.0",
+    "puppeteer": "^22.0.0",
+    "meyda": "^5.6.1",
+    "audio-decode": "^2.2.0",
+    "ffmpeg-static": "^5.2.0",
+    "execa": "^8.0.1",
+    "fs-extra": "^11.2.0",
+    "fast-glob": "^3.3.2",
+    "commander": "^11.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2",
+    "@types/node": "^20.10.5",
+    "@types/fs-extra": "^11.0.4",
+    "esbuild": "^0.19.10"
+  }
+}
