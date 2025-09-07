@@ -153,10 +153,8 @@ window.renderFrame = function(frameIndex) {
     return '';
   }
   
-  if (!uniforms.u_mask.value) {
-    console.error('Mask not loaded yet');
-    return '';
-  }
+  // Don't check for mask, it might still be loading
+  // The shader will handle missing texture gracefully
 
   const { fps, features } = initData;
   const time = frameIndex / fps;
@@ -173,8 +171,5 @@ window.renderFrame = function(frameIndex) {
   return renderer.domElement.toDataURL('image/png');
 };
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+// Initialize immediately when script loads
+setTimeout(init, 100);

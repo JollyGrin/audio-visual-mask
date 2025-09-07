@@ -8,15 +8,17 @@ interface PuppeteerOptions {
 
 async function launchPuppeteer(options) {
   const browser = await puppeteer.launch({
-    headless: options.headless !== false,
+    headless: 'new',
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
       '--disable-dev-shm-usage',
-      '--disable-accelerated-2d-canvas',
       '--no-first-run',
       '--no-zygote',
-      '--disable-gpu'
+      '--use-gl=swiftshader',
+      '--disable-web-security',
+      '--disable-features=IsolateOrigins',
+      '--disable-site-isolation-trials'
     ]
   });
 

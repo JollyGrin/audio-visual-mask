@@ -51,7 +51,7 @@ async function bootstrapPage(
   const htmlPath = path.join(rootDir, 'web', 'index.html');
   const html = await fs.readFile(htmlPath, 'utf-8');
   
-  const entryPath = path.join(rootDir, 'web', 'entry.js');
+  const entryPath = path.join(rootDir, 'web', 'entry-canvas.js');
   const entryScript = await fs.readFile(entryPath, 'utf-8');
   
   const vertexShader = __VERTEX_SHADER__ || await fs.readFile(path.join(rootDir, 'web', 'shader', 'vertex.glsl'), 'utf-8');
