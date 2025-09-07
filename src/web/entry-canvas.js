@@ -101,9 +101,30 @@ window.renderFrame = function(frameIndex) {
       tempCtx.fill();
     }
     
-    // Apply mask
+    // Apply mask - preserve aspect ratio
     tempCtx.globalCompositeOperation = 'destination-in';
-    tempCtx.drawImage(maskImage, 0, 0, width, height);
+    
+    // Calculate proper dimensions to maintain aspect ratio
+    const maskAspect = maskImage.width / maskImage.height;
+    const canvasAspect = width / height;
+    
+    let drawWidth, drawHeight, drawX, drawY;
+    
+    if (maskAspect > canvasAspect) {
+      // Mask is wider - fit to width
+      drawWidth = width;
+      drawHeight = width / maskAspect;
+      drawX = 0;
+      drawY = (height - drawHeight) / 2;
+    } else {
+      // Mask is taller - fit to height
+      drawHeight = height;
+      drawWidth = height * maskAspect;
+      drawX = (width - drawWidth) / 2;
+      drawY = 0;
+    }
+    
+    tempCtx.drawImage(maskImage, drawX, drawY, drawWidth, drawHeight);
     
     // Draw masked result to main canvas
     ctx.drawImage(tempCanvas, 0, 0);
