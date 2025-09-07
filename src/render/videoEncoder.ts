@@ -10,6 +10,7 @@ interface EncodeOptions {
   fps: number;
   width: number;
   height: number;
+  duration?: number;
   crf?: number;
   preset?: string;
   cleanupFrames?: boolean;
@@ -23,6 +24,7 @@ async function encodeVideo(options: EncodeOptions): Promise<void> {
     fps,
     width,
     height,
+    duration,
     crf = 18,
     preset = 'veryslow',
     cleanupFrames = true
@@ -48,7 +50,9 @@ async function encodeVideo(options: EncodeOptions): Promise<void> {
     '-preset', preset,
     '-c:a', 'aac',
     '-b:a', '192k',
-    '-shortest',
+    '-map', '0:v:0',
+    '-map', '1:a:0',
+    ...(duration ? ['-t', String(duration)] : ['-shortest']),
     '-s', `${width}x${height}`,
     outputPath
   ];

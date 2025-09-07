@@ -19,7 +19,7 @@ program
   .version('1.0.0')
   .requiredOption('--audio <path>', 'Path to audio file (mp3/wav/flac/ogg)')
   .option('--mask <path>', 'Path to logo mask image', './public/logo-mask.png')
-  .option('--out <path>', 'Output video path', './out/output.mp4')
+  .option('--out <path>', 'Output video path', './exports/output.mp4')
   .option('--fps <number>', 'Frames per second', '60')
   .option('--width <number>', 'Video width', '1920')
   .option('--height <number>', 'Video height', '1080')
@@ -105,6 +105,7 @@ async function main() {
       fps,
       width,
       height,
+      duration: features.duration,
       cleanupFrames: options.cleanup !== false
     });
 
